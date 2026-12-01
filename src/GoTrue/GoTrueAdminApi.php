@@ -357,8 +357,10 @@ class GoTrueAdminApi
 	}
 
 	/**
-	 * Deletes a factor on a user. This will log the user out of
-	 * all active sessions if the deleted factor was verified.
+	 * Deletes a factor on a user.
+	 *
+	 * Sessions that reached `aal2` by verifying the deleted factor are
+	 * downgraded to `aal1`.
 	 *
 	 * @param  string  $userId  ID of the user whose factor is being deleted.
 	 * @param  string  $factorId  ID of the MFA factor to delete.
